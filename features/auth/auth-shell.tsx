@@ -2,13 +2,14 @@ import { CheckIcon } from "lucide-react"
 import Link from "next/link"
 
 import { BrandCredit, BrandLogo } from "@/components/chronicle/brand-logo"
-import { IMAGES, largestSrc } from "@/lib/images"
+import { IMAGES, largestSrc, srcSetOf } from "@/lib/images"
 
 import type { AuthVariant } from "./auth-paths"
 import { AuthVariantProvider } from "./auth-variant"
 
 const POINTS = ["MRR, churn and retention on one reconciled model", "Users, tasks, mail and calendar in one workspace", "Light, dark and right to left, out of the box"]
 const PANEL = largestSrc(IMAGES["auth/panel"])
+const PANEL_SET = srcSetOf(IMAGES["auth/panel"])
 const DEMO_NOTE = "Demo mode: any email and a password of 8 or more characters will do."
 
 /**
@@ -20,7 +21,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
     <div className="grid min-h-svh bg-background lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <aside className="relative isolate hidden flex-col justify-between overflow-hidden bg-(--auth-panel) p-10 text-(--auth-panel-foreground) lg:flex">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={PANEL} alt="" decoding="async" className="absolute inset-0 -z-10 size-full object-cover" />
+        <img src={PANEL} srcSet={PANEL_SET} sizes="42vw" alt="" decoding="async" className="absolute inset-0 -z-10 size-full object-cover" />
         <Link href="/landing" className="w-fit">
           <BrandLogo />
         </Link>
@@ -98,7 +99,7 @@ export function AuthFullBleedShell({ children }: { children: React.ReactNode }) 
   return (
     <div className="relative isolate flex min-h-svh flex-col bg-(--auth-panel) text-(--auth-panel-foreground)">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={PANEL} alt="" decoding="async" className="absolute inset-0 -z-10 size-full object-cover object-top-right" />
+      <img src={PANEL} srcSet={PANEL_SET} sizes="100vw" alt="" decoding="async" className="absolute inset-0 -z-10 size-full object-cover object-top-right" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-(--auth-panel) via-transparent to-transparent" />
       <header className="px-4 py-5 sm:px-10">
         <Link href="/landing" className="w-fit">

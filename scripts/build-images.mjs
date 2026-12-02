@@ -25,7 +25,7 @@ const IMAGES = {
   // Landing page: the widgets on the journal covers.
   ...pairs("journal", ["cohort", "movement", "mrr", "nrr", "plan", "top"], "templates/chronicle/journal"),
   // Sign-in, sign-up and forgot-password art.
-  "auth/panel": "templates/chronicle/brand/chronicle-auth-panel",
+  "auth/panel": "templates/chronicle/auth/panel",
   // The paid templates on the demo's Go further page and demo bar.
   "products/emporium": "templates/emporium/screens/home",
   "products/rapport": "templates/rapport/screens/board",
