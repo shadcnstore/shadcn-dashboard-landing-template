@@ -17,12 +17,12 @@ import Link from "next/link"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-import { Screenshot, Section, SectionHeading } from "./section-heading"
+import { type LandingScreen, Screenshot, Section, SectionHeading } from "./section-heading"
 
 type Feature = { icon: React.ComponentType<{ className?: string }>; title: string; description: string }
 
-/** Three rows, each a real Chronicle screen (public/landing, captured from the running app) beside what it does. */
-const ROWS: { screen: string; alt: string; title: string; lede: string; href: string; cta: string; features: Feature[] }[] = [
+/** Three rows, each a real Chronicle screen (captured from the running app, served from the CDN: lib/images.ts) beside what it does. */
+const ROWS: { screen: LandingScreen; alt: string; title: string; lede: string; href: string; cta: string; features: Feature[] }[] = [
   {
     screen: "analytics",
     alt: "Analytics: MRR, paying accounts, expansion and churn, MRR movement and revenue by plan",
@@ -82,7 +82,7 @@ export function Features() {
             <figure className={cn("relative", index % 2 === 1 && "lg:order-2")}>
               <div aria-hidden className="absolute inset-x-6 -bottom-3 h-full rounded-2xl border border-primary/10 bg-primary/5" />
               <div className="relative overflow-hidden rounded-2xl border border-primary/15 bg-card p-1.5 shadow-(--surface-shadow-raised)">
-                <Screenshot name={row.screen} alt={row.alt} widths={[720, 1200]} width={1200} height={811} sizes="(min-width: 1024px) 600px, 94vw" className="rounded-xl" />
+                <Screenshot name={row.screen} alt={row.alt} width={1200} height={811} sizes="(min-width: 1024px) 600px, 94vw" className="rounded-xl" />
               </div>
             </figure>
             <div className="flex flex-col gap-6">

@@ -51,7 +51,6 @@ export function Hero() {
             <Screenshot
               name="overview"
               alt="Chronicle's overview: monthly recurring revenue, sign-ups, retention and paying accounts"
-              widths={[960, 1600]}
               width={1600}
               height={1000}
               sizes={HERO_SIZES}

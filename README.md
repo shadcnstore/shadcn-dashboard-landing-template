@@ -97,8 +97,27 @@ config/              Navigation, site, theme and settings menus
 data/                The Chronicle sample data generator and its tests
 lib/data.ts          The data adapter every screen uses
 lib/clock.ts         The pinned "now" the sample data is built from
+lib/images.ts        Every picture the template shows, served from the ShadcnStore CDN
 docs/                Guides
 ```
+
+## Images
+
+Chronicle keeps no pictures in the repository. The portraits of the sample people, the landing page screenshots and journal covers, the sign-in art and the paid-template previews all load from the ShadcnStore CDN at `assets.shadcnstore.com`, so the clone stays small and the pictures arrive compressed and sized. The catch: **they need network access**. Offline, or behind a firewall that blocks that domain, the pictures do not load; everything else keeps working.
+
+Where they are wired:
+
+- `lib/images.generated.ts` lists every picture's URLs by format and width. `scripts/build-images.mjs` (`pnpm images`) writes it from the CDN's asset manifest, so file names and hashes are never typed by hand.
+- `lib/images.ts` is what the screens import: `IMAGES` by name (`landing/users-light`, `auth/panel`, ...) and `PORTRAITS` by number.
+- `lib/avatars.ts` picks a portrait for each sample person by name.
+
+To use your own pictures:
+
+1. Put the files in `public/` (create the folder, for example `public/brand/sign-in.webp`), or host them anywhere.
+2. For avatars, change `avatarFor` in `lib/avatars.ts` to return your users' photo URLs, or `null` to show initials.
+3. For the landing page and the sign-in art, override the entry in `IMAGES` in `lib/images.ts`, for example `"auth/panel": { webp: { 1200: "/brand/sign-in.webp" } }`. If the app runs under a base path (`BASE_PATH`), include it in local paths.
+
+The sample portraits are generated and fictional; none shows a real person.
 
 ## Common questions
 
@@ -129,6 +148,7 @@ docs/                Guides
 | `pnpm lint` / `pnpm typecheck` / `pnpm test` | ESLint, TypeScript, Vitest (theme contract and data reconciliation) |
 | `STATIC_EXPORT=1 pnpm build` | Static site in `out/` ([docs/deploying.md](./docs/deploying.md)) |
 | `pnpm build:demo` | The public demo: a static export with the demo extras |
+| `pnpm images` | Regenerate `lib/images.generated.ts` from the CDN's asset manifest ([Images](#images)) |
 
 ## Contributing
 

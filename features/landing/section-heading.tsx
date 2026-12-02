@@ -1,4 +1,8 @@
+import { IMAGES, largestSrc, srcSetOf } from "@/lib/images"
 import { cn } from "@/lib/utils"
+
+/** The Chronicle screens the landing page shows, each in light and dark. */
+export type LandingScreen = "overview" | "analytics" | "users" | "tasks"
 
 /** The small pill, heading and lede every landing section opens with (v2's rhythm). */
 export function SectionHeading({
@@ -54,32 +58,28 @@ export function Screenshot({
   name,
   alt,
   sizes,
-  widths,
   width,
   height,
   priority = false,
   className,
 }: {
-  /** File stem in public/landing, e.g. "users" for users-light-1200.webp. */
-  name: string
+  /** The screen in lib/images.ts, e.g. "users" for landing/users-light and landing/users-dark. */
+  name: LandingScreen
   alt: string
   sizes: string
-  /** The widths each file comes in, smallest first. */
-  widths: number[]
   width: number
   height: number
   priority?: boolean
   className?: string
 }) {
-  const base = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/landing/${name}`
-  const set = (theme: string) => widths.map((size) => `${base}-${theme}-${size}.webp ${size}w`).join(", ")
-  const largest = widths[widths.length - 1]
+  const light = IMAGES[`landing/${name}-light`]
+  const dark = IMAGES[`landing/${name}-dark`]
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`${base}-light-${largest}.webp`}
-        srcSet={set("light")}
+        src={largestSrc(light)}
+        srcSet={srcSetOf(light)}
         sizes={sizes}
         alt={alt}
         width={width}
@@ -91,8 +91,8 @@ export function Screenshot({
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`${base}-dark-${largest}.webp`}
-        srcSet={set("dark")}
+        src={largestSrc(dark)}
+        srcSet={srcSetOf(dark)}
         sizes={sizes}
         alt={alt}
         width={width}

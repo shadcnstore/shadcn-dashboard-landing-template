@@ -1,7 +1,9 @@
+import { PORTRAITS, srcAtLeast } from "./images"
+
 /**
- * Portrait photos for the sample people, bundled in public/avatars so the
- * template works offline. Every portrait is generated and fictional
- * (product-plan IMAGE-PROMPTS.md); none shows a real person.
+ * Portrait photos for the sample people, from the ShadcnStore portrait library
+ * on the CDN (lib/images.ts). Every portrait is generated and fictional; none
+ * shows a real person.
  *
  * A person gets the same photo everywhere: their name picks one from the
  * pool that matches their first name, by a stable hash. Names the template
@@ -20,7 +22,7 @@ const MASCULINE = new Set([
 ])
 const EITHER = new Set(["Dara", "Kai", "Wen"])
 
-/** Portrait numbers (public/avatars/avatar-NN.webp) by how the person in it presents. Filled in from the generated set. */
+/** Portrait numbers (1 to 32 in the portrait library) by how the person in it presents. */
 const POOLS: Record<"f" | "m", number[]> = {
   f: [2, 4, 5, 7, 9, 11, 14, 16, 17, 19, 22, 24, 25, 27, 29, 31],
   m: [1, 3, 6, 8, 10, 12, 13, 15, 18, 20, 21, 23, 26, 28, 30, 32],
@@ -76,5 +78,5 @@ function pooled(name: string): string | null {
 }
 
 function path(number: number): string {
-  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/avatars/avatar-${String(number).padStart(2, "0")}.webp`
+  return srcAtLeast(PORTRAITS[number], 256)
 }

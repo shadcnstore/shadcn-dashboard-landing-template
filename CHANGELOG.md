@@ -6,6 +6,7 @@
 - Awning and Runwell replace their working names (Plinth, Synapse) on the Go further page.
 - Installs with npm, pnpm or a production install: build tools are dependencies, `@types/node` is `^24`, and `next build` type-checks without the tests.
 - `vite-version/` and `nextjs-version/` hold a short note pointing old links to version 3 and the `v2` branch.
+- Pictures load from the ShadcnStore CDN instead of `public/`: the sample portraits, landing screenshots, journal covers, sign-in art and paid-template previews. `lib/images.ts` lists them, and the README's Images section shows how to use your own. They need network access.
 
 ## 3.0.0 : 2026-11-17
 

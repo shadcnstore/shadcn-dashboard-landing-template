@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "kit:check": "node scripts/kit-sync.mjs --check",
+    "images": "node scripts/build-images.mjs",
     "serve:demo": "node scripts/serve-demo.mjs",
     "format": "prettier --write \"**/*.{ts,tsx}\""
   },

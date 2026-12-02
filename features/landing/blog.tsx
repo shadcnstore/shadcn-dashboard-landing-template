@@ -1,14 +1,16 @@
 import { Badge } from "@/components/ui/badge"
+import { IMAGES, largestSrc } from "@/lib/images"
 import { cn } from "@/lib/utils"
 
 import { Section, SectionHeading } from "./section-heading"
 
 /**
  * Each cover is the real Chronicle widget the article is about (captured from
- * the app, public/landing/card-*), laid over a second card on a backdrop drawn
- * with the theme's tokens, so it follows light, dark and every preset.
+ * the app, served from the CDN: journal/* in lib/images.ts), laid over a second
+ * card on a backdrop drawn with the theme's tokens, so it follows light, dark
+ * and every preset.
  */
-type Shot = { card: string; width: number; height: number; w: number; x: number; y: number }
+type Shot = { card: "cohort" | "movement" | "mrr" | "nrr" | "plan" | "top"; width: number; height: number; w: number; x: number; y: number }
 
 const COVERS: Record<string, { front: Shot; back: Shot }> = {
   nrr: { front: { card: "nrr", width: 365, height: 236, w: 46, x: 10, y: 22 }, back: { card: "mrr", width: 747, height: 520, w: 62, x: 40, y: 10 } },
@@ -17,7 +19,7 @@ const COVERS: Record<string, { front: Shot; back: Shot }> = {
 }
 
 function CardShot({ shot, back = false }: { shot: Shot; back?: boolean }) {
-  const src = (theme: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/landing/card-${shot.card}-${theme}.webp`
+  const src = (theme: "light" | "dark") => largestSrc(IMAGES[`journal/${shot.card}-${theme}`])
   return (
     <div
       className={cn("absolute overflow-hidden shadow-[0_24px_48px_-24px_color-mix(in_oklch,var(--foreground)_45%,transparent)] ring-1 ring-foreground/10", back && "opacity-60 saturate-50")}

@@ -1,3 +1,5 @@
+import { IMAGES, srcAtLeast } from "@/lib/images"
+
 /**
  * Where the public demo points people. The demo build (DEMO_BUILD=1) and
  * `pnpm dev` show it; a production build (`pnpm build`) never renders these
@@ -43,11 +45,12 @@ export interface PaidTemplate {
   /** One-time price in US dollars, live templates only. */
   price?: number
   demo?: string
-  /** A real screenshot, bundled for the demo (public/demo/products). */
+  /** A real screenshot of the template, from the CDN (products/* in lib/images.ts). */
   image: string
 }
 
-const IMAGES = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/demo/products`
+/** A 16:10 product screenshot at least as wide as the 1200px it is drawn at. */
+const shot = (slug: "emporium" | "rapport" | "awning" | "runwell" | "momentum") => srcAtLeast(IMAGES[`products/${slug}`], 1200)
 
 /**
  * Every paid template the demo shows, in one place. Launch day is one edit:
@@ -64,7 +67,7 @@ export const PAID_TEMPLATES: PaidTemplate[] = [
     status: "live",
     price: 79,
     demo: "https://demo.shadcnstore.com/emporium/",
-    image: `${IMAGES}/emporium.webp`,
+    image: shot("emporium"),
   },
   {
     slug: "rapport",
@@ -74,7 +77,7 @@ export const PAID_TEMPLATES: PaidTemplate[] = [
     adds: ["Pipeline board and forecast", "A deal agent that proposes changes as approval cards", "Companies, people and deal records", "Team, quotas, billing and API keys"],
     href: `${STORE}/templates/dashboards/rapport`,
     status: "soon",
-    image: `${IMAGES}/rapport.webp`,
+    image: shot("rapport"),
   },
   {
     slug: "awning",
@@ -84,7 +87,7 @@ export const PAID_TEMPLATES: PaidTemplate[] = [
     adds: ["Editorial home, collections and product pages", "Bag, checkout and account", "Shoppable look-to-cart scenes", "The same catalogue as Emporium"],
     href: `${STORE}/templates`,
     status: "soon",
-    image: `${IMAGES}/awning.webp`,
+    image: shot("awning"),
   },
   {
     slug: "runwell",
@@ -94,7 +97,7 @@ export const PAID_TEMPLATES: PaidTemplate[] = [
     adds: ["A scripted agent demo in the hero", "Product, customers, pricing and security pages", "Changelog and contact", "A dark, characterful theme"],
     href: `${STORE}/templates/landing-pages/runwell`,
     status: "soon",
-    image: `${IMAGES}/runwell.webp`,
+    image: shot("runwell"),
   },
   {
     slug: "momentum",
@@ -104,7 +107,7 @@ export const PAID_TEMPLATES: PaidTemplate[] = [
     adds: ["Phone mock with real app screens", "Features, how it works and pricing", "App Store and Google Play calls to action", "A soft, tactile theme"],
     href: `${STORE}/templates/landing-pages/momentum`,
     status: "soon",
-    image: `${IMAGES}/momentum.webp`,
+    image: shot("momentum"),
   },
 ]
 
